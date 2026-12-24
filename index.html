@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="CampusConnect - A student-first marketplace to buy and sell campus essentials.">
+  <title>CampusConnect | Your Campus, Your Marketplace</title>
+  <style>
+    :root{--ink:#172033;--muted:#667085;--brand:#5b5ce2;--brand2:#818cf8;--bg:#f6f7fb;--line:#e8eaf1;--white:#fff;--green:#12805c;--shadow:0 14px 40px rgba(25,35,70,.09)}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+    button,input{font:inherit}button{cursor:pointer}.wrap{width:min(1160px,92%);margin:auto}
+    header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+    .nav{height:72px;display:flex;align-items:center;justify-content:space-between;gap:18px}.logo{display:flex;align-items:center;gap:10px;font-weight:850;font-size:21px;letter-spacing:-.7px}.logo-mark{width:36px;height:36px;border-radius:12px;background:linear-gradient(135deg,var(--brand),#9b6bff);display:grid;place-items:center;color:#fff;font-size:18px}.logo span:last-child{color:var(--brand)}
+    .navlinks{display:flex;align-items:center;gap:25px}.navlinks a{color:#50596b;text-decoration:none;font-size:14px;font-weight:650}.navlinks a:hover{color:var(--brand)}
+    .nav-actions{display:flex;gap:9px;align-items:center}.btn{border:0;border-radius:12px;padding:11px 16px;font-weight:750;transition:.2s}.btn:hover{transform:translateY(-1px)}.primary{background:var(--brand);color:white;box-shadow:0 7px 18px #5b5ce233}.light{background:#f0f1ff;color:var(--brand)}.outline{background:white;border:1px solid var(--line);color:var(--ink)}.cart-btn{position:relative}.count{position:absolute;top:-7px;right:-7px;background:#f05d76;color:white;border-radius:99px;min-width:19px;height:19px;padding:0 5px;font-size:11px;display:grid;place-items:center}
+    .hero{padding:58px 0 44px;background:radial-gradient(circle at 85% 15%,#e5e4ff 0,transparent 30%),linear-gradient(120deg,#f5f5ff,#f9fbff 55%,#f1f7ff)}.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:36px}.eyebrow{display:inline-flex;gap:8px;align-items:center;background:#eeedff;color:var(--brand);padding:8px 12px;border-radius:99px;font-size:12px;font-weight:800}.hero h1{font-size:clamp(38px,5vw,62px);line-height:1.04;letter-spacing:-2.7px;margin:18px 0}.hero h1 em{font-style:normal;color:var(--brand)}.hero p{font-size:17px;line-height:1.7;color:var(--muted);max-width:540px}.hero-cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:25px}.hero-note{font-size:12px;color:#81899a;margin-top:18px}.hero-art{min-height:340px;position:relative;display:grid;place-items:center}.art-card{width:min(390px,100%);background:white;padding:16px;border-radius:25px;box-shadow:var(--shadow);transform:rotate(2deg)}.art-photo{height:220px;border-radius:17px;background:linear-gradient(135deg,#d8dcff,#f5d9ed);display:grid;place-items:center;font-size:90px}.art-bottom{display:flex;justify-content:space-between;align-items:center;padding:15px 4px 3px}.art-bottom strong{font-size:15px}.art-bottom small{display:block;color:var(--muted);margin-top:4px}.float-tag{position:absolute;background:white;padding:12px 15px;border-radius:14px;box-shadow:var(--shadow);font-size:13px;font-weight:800}.tag-one{top:24px;right:0}.tag-two{bottom:25px;left:0}
+    .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:36px;max-width:480px}.stat strong{font-size:20px}.stat span{display:block;color:var(--muted);font-size:12px;margin-top:3px}
+    section{padding:54px 0}.section-head{display:flex;justify-content:space-between;align-items:end;gap:18px;margin-bottom:24px}.kicker{font-size:11px;text-transform:uppercase;letter-spacing:1.5px;color:var(--brand);font-weight:850}.section-head h2{font-size:30px;letter-spacing:-1px;margin:7px 0 0}.section-head p{margin:6px 0 0;color:var(--muted);font-size:14px}
+    .categories{display:grid;grid-template-columns:repeat(5,1fr);gap:13px}.category{border:1px solid var(--line);background:white;border-radius:17px;padding:18px 12px;text-align:center;transition:.2s}.category:hover,.category.active{border-color:#aaaaff;background:#f3f2ff;transform:translateY(-3px)}.cat-icon{font-size:28px;margin-bottom:8px}.category strong{font-size:13px}.category small{display:block;color:var(--muted);font-size:11px;margin-top:4px}
+    .toolbar{display:flex;gap:12px;align-items:center;margin-bottom:20px}.search{flex:1;position:relative}.search input{width:100%;padding:13px 15px 13px 43px;border:1px solid var(--line);border-radius:13px;background:white;outline:none}.search input:focus{border-color:var(--brand)}.search span{position:absolute;left:15px;top:11px;font-size:18px;color:var(--muted)}.sort{border:1px solid var(--line);background:white;border-radius:13px;padding:13px;color:var(--ink)}
+    .products{display:grid;grid-template-columns:repeat(4,1fr);gap:17px}.product{background:white;border:1px solid var(--line);border-radius:18px;overflow:hidden;transition:.2s}.product:hover{transform:translateY(-4px);box-shadow:var(--shadow)}.product-img{height:180px;display:grid;place-items:center;font-size:65px;position:relative;background:linear-gradient(135deg,#f0efff,#f8f2ff)}.product:nth-child(3n+2) .product-img{background:linear-gradient(135deg,#e9f7f2,#f4fbf7)}.product:nth-child(3n) .product-img{background:linear-gradient(135deg,#fff1e8,#fff8f2)}.condition{position:absolute;top:12px;left:12px;background:#ffffffdf;padding:6px 9px;border-radius:99px;font-size:10px;font-weight:800}.wish{position:absolute;right:11px;top:10px;width:33px;height:33px;border:0;border-radius:50%;background:#ffffffdf;font-size:17px}.wish.on{color:#e34e72}.product-info{padding:14px}.product-info h3{font-size:14px;margin:0 0 6px}.seller{font-size:11px;color:var(--muted)}.price-row{display:flex;justify-content:space-between;align-items:center;margin-top:14px}.price{font-size:18px;font-weight:850}.old{font-size:11px;color:#9aa1ae;text-decoration:line-through;margin-left:5px}.add{border:0;background:#efefff;color:var(--brand);font-weight:850;border-radius:10px;padding:9px 11px}.add:hover{background:var(--brand);color:white}
+    .how{background:#fff}.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.step{padding:24px;border:1px solid var(--line);border-radius:18px}.step-num{width:38px;height:38px;border-radius:12px;background:#efefff;color:var(--brand);display:grid;place-items:center;font-weight:900}.step h3{margin:16px 0 7px;font-size:17px}.step p{color:var(--muted);font-size:13px;line-height:1.6;margin:0}
+    .sell-banner{background:linear-gradient(120deg,#292c68,#5b5ce2);border-radius:24px;padding:34px;color:white;display:flex;justify-content:space-between;align-items:center;gap:20px}.sell-banner h2{font-size:27px;margin:0 0 8px}.sell-banner p{margin:0;color:#e0e1ff;font-size:14px}.sell-banner .btn{background:white;color:#4f50ce;white-space:nowrap}
+    footer{background:#171b2d;color:#fff;padding:36px 0 22px}.foot{display:flex;justify-content:space-between;gap:25px;flex-wrap:wrap}.foot p{color:#aeb4c7;font-size:13px;max-width:360px;line-height:1.6}.foot-links{display:flex;gap:18px;align-items:center}.foot-links a{color:#d5d8e4;text-decoration:none;font-size:13px}.copyright{border-top:1px solid #34394d;margin-top:26px;padding-top:18px;color:#9299ad;font-size:11px}
+    .modal-backdrop{position:fixed;inset:0;background:#11182788;z-index:50;display:none;place-items:center;padding:18px}.modal-backdrop.show{display:grid}.modal{width:min(460px,100%);background:white;border-radius:22px;padding:24px;box-shadow:var(--shadow);max-height:90vh;overflow:auto}.modal-head{display:flex;justify-content:space-between;align-items:center}.modal-head h2{margin:0;font-size:22px}.close{border:0;background:#f1f2f6;border-radius:10px;width:34px;height:34px;font-size:19px}.modal p{color:var(--muted);font-size:13px;line-height:1.6}.field{margin:14px 0}.field label{display:block;font-size:12px;font-weight:800;margin-bottom:7px}.field input{width:100%;border:1px solid var(--line);border-radius:11px;padding:12px;outline:none}.field input:focus{border-color:var(--brand)}.full{width:100%}.cart-line{display:flex;justify-content:space-between;gap:12px;padding:13px 0;border-bottom:1px solid var(--line);font-size:13px}.cart-line small{display:block;color:var(--muted);margin-top:4px}.qty{display:flex;align-items:center;gap:8px}.qty button{border:1px solid var(--line);background:white;border-radius:7px;width:25px;height:25px}.cart-total{display:flex;justify-content:space-between;font-weight:900;font-size:18px;padding:18px 0}.empty{text-align:center;padding:28px;color:var(--muted)}.toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,20px);background:#20253a;color:white;padding:12px 17px;border-radius:12px;font-size:13px;opacity:0;pointer-events:none;transition:.25s;z-index:80}.toast.show{opacity:1;transform:translate(-50%,0)}
+    @media(max-width:850px){.navlinks{display:none}.hero-grid{grid-template-columns:1fr}.hero-art{min-height:290px}.products{grid-template-columns:repeat(2,1fr)}.categories{grid-template-columns:repeat(3,1fr)}}
+    @media(max-width:540px){.nav{height:64px}.logo{font-size:18px}.logo-mark{width:32px;height:32px}.nav-actions .login-btn{display:none}.hero{padding:40px 0 34px}.hero h1{letter-spacing:-1.8px}.hero p{font-size:15px}.hero-art{min-height:250px}.art-card{width:85%}.art-photo{height:160px;font-size:70px}.tag-one{right:-2px}.tag-two{left:-2px}.stats{gap:8px}.stat strong{font-size:17px}.section-head h2{font-size:25px}.categories{grid-template-columns:repeat(2,1fr)}.toolbar{flex-direction:column;align-items:stretch}.products{gap:10px}.product-img{height:135px;font-size:52px}.product-info{padding:11px}.price{font-size:16px}.add{padding:8px}.steps{grid-template-columns:1fr}.sell-banner{padding:25px;display:block}.sell-banner .btn{margin-top:18px}.foot-links{flex-wrap:wrap}}
+  </style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#" style="text-decoration:none;color:inherit"><span class="logo-mark">C</span>Campus<span>Connect</span></a>
+    <nav class="navlinks"><a href="#marketplace">Marketplace</a><a href="#how">How it works</a><a href="#sell">Sell on CampusConnect</a></nav>
+    <div class="nav-actions">
+      <button class="btn outline login-btn" onclick="openModal('loginModal')">Log in</button>
+      <button class="btn primary cart-btn" onclick="openCart()">🛒 Cart <span class="count" id="cartCount">0</span></button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">🎓 MADE FOR STUDENTS, BY STUDENTS</span>
+        <h1>Your campus.<br><em>Your marketplace.</em></h1>
+        <p>Buy, sell and discover the things student life needs. From second-hand textbooks to everyday essentials, connect with your campus community in one place.</p>
+        <div class="hero-cta"><a href="#marketplace"><button class="btn primary">Explore marketplace →</button></a><a href="#sell"><button class="btn light">Start selling</button></a></div>
+        <div class="stats"><div class="stat"><strong>Student-first</strong><span>Built around campus life</span></div><div class="stat"><strong>Easy</strong><span>Simple buying experience</span></div><div class="stat"><strong>Local</strong><span>Connect on campus</span></div></div>
+      </div>
+      <div class="hero-art">
+        <div class="float-tag tag-one">✨ Smart campus shopping</div>
+        <div class="art-card"><div class="art-photo">🎒📚</div><div class="art-bottom"><div><strong>Everything campus-ready</strong><small>Discover useful student finds</small></div><span style="font-size:25px">💜</span></div></div>
+        <div class="float-tag tag-two">🤝 Buy • Sell • Connect</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="section-head"><div><span class="kicker">BROWSE BY CATEGORY</span><h2>Find what you need</h2><p>Useful finds for every part of student life.</p></div></div>
+      <div class="categories" id="categories">
+        <button class="category active" data-category="All"><div class="cat-icon">✨</div><strong>All items</strong><small>Explore everything</small></button>
+        <button class="category" data-category="Books"><div class="cat-icon">📚</div><strong>Books</strong><small>Learn for less</small></button>
+        <button class="category" data-category="Electronics"><div class="cat-icon">💻</div><strong>Electronics</strong><small>Tech essentials</small></button>
+        <button class="category" data-category="Stationery"><div class="cat-icon">✏️</div><strong>Stationery</strong><small>Study smarter</small></button>
+        <button class="category" data-category="Lifestyle"><div class="cat-icon">🎒</div><strong>Lifestyle</strong><small>Campus daily-use</small></button>
+      </div>
+    </div>
+  </section>
+
+  <section id="marketplace" style="padding-top:10px">
+    <div class="wrap">
+      <div class="section-head"><div><span class="kicker">THE MARKETPLACE</span><h2>Student picks</h2><p>Explore sample listings from the CampusConnect demo store.</p></div><span class="eyebrow">🛍️ DEMO STORE</span></div>
+      <div class="toolbar">
+        <div class="search"><span>⌕</span><input id="searchInput" type="search" placeholder="Search books, gadgets, stationery..." aria-label="Search products"></div>
+        <select class="sort" id="sortSelect" aria-label="Sort products"><option value="featured">Featured</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option></select>
+      </div>
+      <div class="products" id="productGrid"></div>
+      <p id="noResults" class="empty" style="display:none">No products found. Try another search.</p>
+    </div>
+  </section>
+
+  <section class="how" id="how">
+    <div class="wrap">
+      <div class="section-head"><div><span class="kicker">SIMPLE BY DESIGN</span><h2>How CampusConnect works</h2><p>A smoother way to exchange essentials with your campus community.</p></div></div>
+      <div class="steps">
+        <article class="step"><div class="step-num">01</div><h3>Discover</h3><p>Browse student essentials by category or search for exactly what you need.</p></article>
+        <article class="step"><div class="step-num">02</div><h3>Connect</h3><p>Find useful items listed for students. Check the details before making a purchase.</p></article>
+        <article class="step"><div class="step-num">03</div><h3>Exchange</h3><p>Add items to your cart and review your order. This demo shows the shopping flow.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="sell">
+    <div class="wrap">
+      <div class="sell-banner"><div><h2>Have something another student needs?</h2><p>Give your unused books, gadgets and essentials a second life.</p></div><button class="btn" onclick="openModal('sellModal')">Become a student seller →</button></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot"><div><div class="logo"><span class="logo-mark">C</span>Campus<span style="color:#aaaaff">Connect</span></div><p>A student-first marketplace concept that makes campus buying and selling simpler.</p></div><div class="foot-links"><a href="#marketplace">Marketplace</a><a href="#how">How it works</a><a href="#sell">Sell with us</a></div></div>
+    <div class="copyright">© 2026 CampusConnect. Student project demo. No real payments or orders are processed.</div>
+  </div>
+</footer>
+
+<div class="modal-backdrop" id="cartModal" onclick="backdropClose(event,'cartModal')"><div class="modal"><div class="modal-head"><h2>Your cart 🛒</h2><button class="close" onclick="closeModal('cartModal')">×</button></div><div id="cartItems"></div><div id="cartFooter"></div></div></div>
+<div class="modal-backdrop" id="loginModal" onclick="backdropClose(event,'loginModal')"><div class="modal"><div class="modal-head"><h2>Welcome back 👋</h2><button class="close" onclick="closeModal('loginModal')">×</button></div><p>Sign in to your student marketplace account. This is a front-end demo form; it does not create a real account.</p><form onsubmit="demoLogin(event)"><div class="field"><label for="loginEmail">College email</label><input id="loginEmail" type="email" placeholder="you@college.edu" required></div><div class="field"><label for="loginPassword">Password</label><input id="loginPassword" type="password" placeholder="Enter password" required minlength="4"></div><button class="btn primary full" type="submit">Continue</button></form></div></div>
+<div class="modal-backdrop" id="sellModal" onclick="backdropClose(event,'sellModal')"><div class="modal"><div class="modal-head"><h2>Become a seller ✨</h2><button class="close" onclick="closeModal('sellModal')">×</button></div><p>Tell us what you'd like to list. This demo form previews the seller journey; it does not publish a real listing.</p><form onsubmit="demoSell(event)"><div class="field"><label for="sellerName">Your name</label><input id="sellerName" placeholder="Student name" required></div><div class="field"><label for="sellerItem">Item you want to sell</label><input id="sellerItem" placeholder="e.g. Engineering Mathematics book" required></div><div class="field"><label for="sellerPrice">Expected price (₹)</label><input id="sellerPrice" type="number" min="1" placeholder="e.g. 250" required></div><button class="btn primary full" type="submit">Submit listing idea</button></form></div></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const products = [
+  {id:1,name:"Engineering Mathematics",category:"Books",price:280,old:450,emoji:"📘",condition:"Like new",seller:"Aarav • 2nd year"},
+  {id:2,name:"Wireless Headphones",category:"Electronics",price:799,old:1199,emoji:"🎧",condition:"Good condition",seller:"Meera • 3rd year"},
+  {id:3,name:"Study Notes Bundle",category:"Stationery",price:120,old:200,emoji:"📝",condition:"New",seller:"Kavin • 1st year"},
+  {id:4,name:"College Backpack",category:"Lifestyle",price:499,old:850,emoji:"🎒",condition:"Like new",seller:"Diya • 2nd year"},
+  {id:5,name:"Python Programming Book",category:"Books",price:350,old:599,emoji:"🐍",condition:"Good condition",seller:"Rohan • 3rd year"},
+  {id:6,name:"Scientific Calculator",category:"Electronics",price:550,old:750,emoji:"🧮",condition:"Like new",seller:"Ishita • 2nd year"},
+  {id:7,name:"Premium Notebook Set",category:"Stationery",price:160,old:240,emoji:"📓",condition:"New",seller:"Nila • 1st year"},
+  {id:8,name:"Water Bottle",category:"Lifestyle",price:199,old:299,emoji:"🧴",condition:"New",seller:"Arjun • 2nd year"}
+];
+let activeCategory="All";
+let cart=JSON.parse(localStorage.getItem("cc_cart")||"[]");
+let wishlist=JSON.parse(localStorage.getItem("cc_wishlist")||"[]");
+const money=n=>"₹"+Number(n).toLocaleString("en-IN");
+function renderProducts(){
+  const q=document.getElementById("searchInput").value.toLowerCase().trim();
+  let list=products.filter(p=>(activeCategory==="All"||p.category===activeCategory)&&(p.name.toLowerCase().includes(q)||p.category.toLowerCase().includes(q)));
+  const sort=document.getElementById("sortSelect").value;
+  if(sort==="low")list.sort((a,b)=>a.price-b.price);
+  if(sort==="high")list.sort((a,b)=>b.price-a.price);
+  document.getElementById("noResults").style.display=list.length?"none":"block";
+  document.getElementById("productGrid").innerHTML=list.map(p=>`
+    <article class="product">
+      <div class="product-img"><span>${p.emoji}</span><span class="condition">${p.condition}</span><button class="wish ${wishlist.includes(p.id)?"on":""}" aria-label="Add ${p.name} to wishlist" onclick="toggleWish(${p.id})">${wishlist.includes(p.id)?"♥":"♡"}</button></div>
+      <div class="product-info"><h3>${p.name}</h3><div class="seller">${p.category} · ${p.seller}</div><d
