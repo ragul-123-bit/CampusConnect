@@ -2,7 +2,7 @@
 import { useState, useEffect } from 'react'
 import './App.css'
 
-const API_URL = 'http://localhost:5000/api/auth'
+const API_URL = 'https://campusconnect-backend-i4zx.onrender.com/api/auth'
 
 const products = [
   {
